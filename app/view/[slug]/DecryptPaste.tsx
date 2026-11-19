@@ -1,35 +1,21 @@
 'use client'
 
-import { CodePreviewClient } from '@/components/CodePreview'
 import { useSecret } from '@/hooks'
-import { decrypt } from '@/lib/encryption'
-import { useState } from 'react'
 
 export default function DecryptPaste({
-  initialContent,
-  language,
   children,
 }: {
   initialContent: string
   language: string
   children: React.ReactNode
 }) {
-  const [useClient, setUseClient] = useState(false)
-  const [content, setContent] = useState(initialContent)
   const clickHandler = useSecret(
-    (key) => {
-      setContent(decrypt(content, key))
-      setUseClient(true)
+    () => {
+      alert(
+        'Due to the license problem, the decryption function has been removed from Drops. Please use the official web client (https://abra.js.org) to decrypt your content. See also https://github.com/BioniCosmos/drops/issues/2.',
+      )
     },
-    () => setContent(initialContent),
+    () => {},
   )
-  return (
-    <div onClick={clickHandler}>
-      {useClient ? (
-        <CodePreviewClient content={content} language={language} />
-      ) : (
-        children
-      )}
-    </div>
-  )
+  return <div onClick={clickHandler}>{children}</div>
 }
